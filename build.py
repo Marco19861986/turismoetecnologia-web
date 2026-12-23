@@ -1,7 +1,7 @@
 # Genera il sito statico di turismoetecnologia.eu in italiano (radice) e spagnolo (/es/).
 # Articoli: content_it.py e content_es.py. Dopo ogni modifica: python3 build.py
 import html, os
-import content_it, content_es, books
+import content_it, content_es, books, apps
 
 IG = "https://www.instagram.com/turismo.e.tecnologia/"
 YT = "https://www.youtube.com/channel/UC4v-ynHtc9DeN1R7ZS5RUCQ"
@@ -23,7 +23,7 @@ L = {
   path_h="Il percorso dell'host", path_p="Sei tappe, nell'ordine giusto, dalla prima idea al primo ospite. Ogni settimana aggiungiamo guide nuove.",
   path_link="Leggi il percorso completo →",
   tappe=[("Le regole","Codici, sicurezza e ospiti"),("La casa","Arredo essenziale e home staging"),("Le foto","Foto ottime col telefono"),("L'annuncio","Titolo, descrizione, prezzo"),("I portali","Airbnb, Booking e gli altri"),("Accoglienza e IA","Check-in, messaggi, recensioni")],
-  blog_h="Dal blog", apps_h="Le nostre app", apps_p="Dalla community nascono strumenti pratici per host e viaggiatori. Le stiamo costruendo: seguici per sapere quando escono.",
+  blog_h="Dal blog", apps_h="Le nostre app", apps_p="Dalla community nascono strumenti pratici per host e viaggiatori. Scopri come funzionano e scaricali.",
   soon="In arrivo",
   apps=[("GeoGuest","Strumenti per host e ospiti, pensati per chi gestisce case vacanza."),("FlyGuide","La guida per chi viaggia, che funziona anche offline, in aereo e senza connessione."),("Idiom App","Imparare le lingue con piccole sfide quotidiane, per viaggiare e accogliere meglio.")],
   comm_h="La community", comm_p="Ogni giorno un contenuto nuovo: reel, caroselli e Short con Domo. Scrivici le tue domande nei commenti: diventano i prossimi articoli.",
@@ -44,7 +44,7 @@ L = {
   path_h="El camino del anfitrión", path_p="Seis etapas, en el orden correcto, de la primera idea al primer huésped. Cada semana añadimos guías nuevas.",
   path_link="Leer el camino completo →",
   tappe=[("Las normas","Licencia, registro y viajeros"),("La casa","Lo esencial y home staging"),("Las fotos","Fotos muy buenas con el móvil"),("El anuncio","Título, descripción, precio"),("Los portales","Airbnb, Booking y los demás"),("Acogida e IA","Check-in, mensajes, reseñas")],
-  blog_h="Del blog", apps_h="Nuestras apps", apps_p="De la comunidad nacen herramientas prácticas para anfitriones y viajeros. Las estamos construyendo: síguenos para saber cuándo salen.",
+  blog_h="Del blog", apps_h="Nuestras apps", apps_p="De la comunidad nacen herramientas prácticas para anfitriones y viajeros. Descubre cómo funcionan y consíguelas.",
   soon="Muy pronto",
   apps=[("GeoGuest","Herramientas para anfitriones y huéspedes, pensadas para quien gestiona viviendas vacacionales."),("FlyGuide","La guía para quien viaja, que funciona también sin conexión, en el avión."),("Idiom App","Aprender idiomas con pequeños retos diarios, para viajar y recibir mejor.")],
   comm_h="La comunidad", comm_p="Cada día un contenido nuevo con Domo. En Instagram y YouTube publicamos sobre todo en italiano; los contenidos en español van llegando aquí, al blog.",
@@ -147,6 +147,35 @@ HERO_CSS = """<style>
 @media(max-width:520px){.book{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.cover strong{font-size:13px}}
 </style>"""
 
+def app_card(c, lang, x):
+    t = apps.T[lang]; d = x[lang]
+    if "url" in x:
+        href, badge, cta, ext = x["url"], "geoguestpro.eu", t["visit"] + " →", ' rel="noopener"'
+    else:
+        href, badge, cta, ext = f'{t["dir"]}/{x["slug"]}.html', f'€{x["prezzo"]} · {t["once"]}', t["see"] + " →", ""
+    return f'<a class="card" href="{href}"{ext} style="text-decoration:none"><div class="ico">{e(x["nome"][0])}</div><span class="soon">{e(badge)}</span><h3>{e(x["nome"])}</h3><p>{e(d["sub"])}</p><span class="more" style="color:var(--gold);font-weight:700;margin-top:auto">{e(cta)}</span></a>'
+
+APP_CSS = """<style>
+.lp-hero{background:linear-gradient(135deg,#0a1f44,#0f5e6e);color:#fff}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.lp-hero p{color:#c4d3ea;font-size:18px;max-width:58ch}
+.buybox{background:#fff;color:var(--navy);border-radius:20px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.buybox .price{font-size:44px;font-weight:800}.buybox small{color:var(--soft)}
+.buybox .btn{display:block;text-align:center;margin:14px 0 10px;font-size:18px;line-height:1.2;padding:15px 20px}
+.lp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.lp-steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lp-steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);margin-bottom:8px}
+.lp-list{list-style:none;padding:0;display:grid;gap:10px}.lp-list li:before{content:"✓  ";color:var(--petrol);font-weight:800}
+@media(max-width:760px){.lp-hero .wrap{grid-template-columns:1fr}}
+</style>"""
+
+def app_page(c, lang, x, depth):
+    t = apps.T[lang]; d = x[lang]
+    box = f'<div class="buybox"><div class="price">€{x["prezzo"]}</div><small>{e(t["once"])}</small><a class="btn" href="{x["buy"]}" rel="noopener">{e(t["buy"])}</a><small>{e(t["safe"])}</small></div>'
+    return APP_CSS + f"""<section class="band lp-hero"><div class="wrap"><div><span style="color:var(--gold);font-weight:700">{e(c['apps_h'])}</span><h1>{e(x['nome'])}</h1><p><strong style="color:#fff">{e(d['sub'])}</strong></p><p>{e(d['p'])}</p></div>{box}</div></section>
+<section class="band"><div class="wrap"><h2>{e(t['how'])}</h2><div class="lp-steps">""" + "".join(f'<div><b>{i+1}</b><h3>{e(a)}</h3><span>{e(b)}</span></div>' for i, (a, b) in enumerate(d["come"])) + f"""</div></div></section>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center"><div><h2>{e(t['get'])}</h2><ul class="lp-list">""" + "".join(f"<li>{e(v)}</li>" for v in d["cosa"]) + f"""</ul></div>{box}</div></section>"""
+
 def build(lang):
     c = L[lang]; b = c["base"]; A = sorted(c["arts"], key=lambda a: a["data"], reverse=True)
     os.makedirs(b + c["artdir"], exist_ok=True)
@@ -169,13 +198,18 @@ def build(lang):
 <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><h2 style="margin:0">{e(c['blog_h'])}</h2><a href="blog.html" style="font-weight:700">{e(c['all'])}</a></div>
 <div class="grid">{"".join(card(c, a, root1) for a in A[:3])}</div></div></section>
 <section class="band apps" id="{appid}"><div class="wrap"><h2>{e(c['apps_h'])}</h2><p style="color:#c4d3ea;max-width:60ch">{e(c['apps_p'])}</p>
-<div class="grid" style="margin-top:24px">""" + "".join(f'<div class="card"><div class="ico">{e(n[0])}</div><span class="soon">{e(c["soon"])}</span><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in c["apps"]) + f"""</div></div></section>
+<div class="grid" style="margin-top:24px">""" + "".join(app_card(c, lang, x) for x in apps.APPS) + f"""</div></div></section>
 <section class="band comm" id="{commid}"><div class="wrap"><h2>{e(c['comm_h'])}</h2><p style="color:var(--soft);max-width:60ch">{e(c['comm_p'])}</p>
 <div class="two"><a class="social ig" href="{IG}"><strong>Instagram</strong><span>{e(c['ig_t'])}</span><span class="go">{e(c['follow'])}</span></a>
 <a class="social yt" href="{YT}"><strong>YouTube</strong><span>{e(c['yt_t'])}</span><span class="go">{e(c['sub'])}</span></a></div></div></section>
 <section class="band" style="background:var(--card);border-top:1px solid var(--line);padding-block:32px"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
 <div><span class="tag" style="color:var(--petrol);font-weight:700">{e(c['bk_kick'])}</span><h2 style="margin:4px 0 6px;font-size:22px">{e(c['bk_h'])}</h2><p style="margin:0;color:var(--soft);max-width:60ch">{e(c['bk_p'])}</p></div>
 <a class="btn" href="{c['books_page']}">{e(c['bk_all'])}</a></div></section>"""
+    os.makedirs(b + "app", exist_ok=True)
+    for x in apps.APPS:
+        if "buy" in x:
+            pth = f'app/{x["slug"]}.html'; oth = ("es/" if lang == "it" else "") + pth
+            open(b + pth, "w").write(page(c, f'{x["nome"]} · Turismo e TecnologIA', x[lang]["sub"], app_page(c, lang, x, 0), 2 if b else 1, c["nav"][3][0], b + pth, oth))
     cur = c["nav"]
     open(b + "index.html", "w").write(page(c, "Turismo e TecnologIA", c["desc"], home, 1 if b else 0, cur[0][0], b + "index.html", alt_path(lang, "index.html")))
     blog = f"""<section class="band art-head"><div class="wrap"><h1>{e(c['blog_title'])}</h1><p>{e(c['blog_p'])}</p></div></section>
