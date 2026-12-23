@@ -165,6 +165,7 @@ APP_CSS = """<style>
 .lp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
 .lp-steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .lp-steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);margin-bottom:8px}
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.shots img{height:440px;max-width:85vw;object-fit:contain;object-position:top;border-radius:22px;border:6px solid #0a1f44;background:#0a1f44;box-shadow:0 14px 30px rgba(10,31,68,.25);scroll-snap-align:start}
 .lp-list{list-style:none;padding:0;display:grid;gap:10px}.lp-list li:before{content:"✓  ";color:var(--petrol);font-weight:800}
 @media(max-width:760px){.lp-hero .wrap{grid-template-columns:1fr}}
 </style>"""
@@ -173,7 +174,8 @@ def app_page(c, lang, x, depth):
     t = apps.T[lang]; d = x[lang]
     box = f'<div class="buybox"><div class="price">€{x["prezzo"]}</div><small>{e(t["once"])}</small><a class="btn" href="{x["buy"]}" rel="noopener">{e(t["buy"])}</a><small>{e(t["safe"])}</small></div>'
     return APP_CSS + f"""<section class="band lp-hero"><div class="wrap"><div><span style="color:var(--gold);font-weight:700">{e(c['apps_h'])}</span><h1>{e(x['nome'])}</h1><p><strong style="color:#fff">{e(d['sub'])}</strong></p><p>{e(d['p'])}</p></div>{box}</div></section>
-<section class="band"><div class="wrap"><h2>{e(t['how'])}</h2><div class="lp-steps">""" + "".join(f'<div><b>{i+1}</b><h3>{e(a)}</h3><span>{e(b)}</span></div>' for i, (a, b) in enumerate(d["come"])) + f"""</div></div></section>
+""" + (f'<section class="band"><div class="wrap"><h2>{e(t["shots"])}</h2><div class="shots">' + "".join(f'<img src="{"../"*depth}img/app/{im}" alt="{e(x["nome"])}" loading="lazy">' for im in x["shots"]) + '</div></div></section>' if x.get("shots") else "") + f"""
+<section class="band"{' style="padding-top:0"' if x.get("shots") else ''}><div class="wrap"><h2>{e(t['how'])}</h2><div class="lp-steps">""" + "".join(f'<div><b>{i+1}</b><h3>{e(a)}</h3><span>{e(b)}</span></div>' for i, (a, b) in enumerate(d["come"])) + f"""</div></div></section>
 <section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center"><div><h2>{e(t['get'])}</h2><ul class="lp-list">""" + "".join(f"<li>{e(v)}</li>" for v in d["cosa"]) + f"""</ul></div>{box}</div></section>"""
 
 def build(lang):
@@ -209,7 +211,7 @@ def build(lang):
     for x in apps.APPS:
         if "buy" in x:
             pth = f'app/{x["slug"]}.html'; oth = ("es/" if lang == "it" else "") + pth
-            open(b + pth, "w").write(page(c, f'{x["nome"]} · Turismo e TecnologIA', x[lang]["sub"], app_page(c, lang, x, 0), 2 if b else 1, c["nav"][3][0], b + pth, oth))
+            open(b + pth, "w").write(page(c, f'{x["nome"]} · Turismo e TecnologIA', x[lang]["sub"], app_page(c, lang, x, 2 if b else 1), 2 if b else 1, c["nav"][3][0], b + pth, oth))
     cur = c["nav"]
     open(b + "index.html", "w").write(page(c, "Turismo e TecnologIA", c["desc"], home, 1 if b else 0, cur[0][0], b + "index.html", alt_path(lang, "index.html")))
     blog = f"""<section class="band art-head"><div class="wrap"><h1>{e(c['blog_title'])}</h1><p>{e(c['blog_p'])}</p></div></section>
