@@ -1,7 +1,7 @@
 # Genera il sito statico di turismoetecnologia.eu in italiano (radice) e spagnolo (/es/).
 # Articoli: content_it.py e content_es.py. Dopo ogni modifica: python3 build.py
 import html, os
-import content_it, content_es, books, apps
+import content_it, content_es, books, apps, etsy
 
 IG = "https://www.instagram.com/turismo.e.tecnologia/"
 YT = "https://www.youtube.com/channel/UC4v-ynHtc9DeN1R7ZS5RUCQ"
@@ -11,7 +11,7 @@ e = html.escape
 L = {
  "it": dict(arts=content_it.ARTICOLI, base="", artdir="articoli", lang="it",
   mesi="gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
-  nav=[("Home","index.html"),("Blog","blog.html"),("Libri","libri.html"),("App","index.html#app"),("Community","index.html#community")], books_page="libri.html",
+  nav=[("Home","index.html"),("Blog","blog.html"),("Libri","libri.html"),("Negozio","negozio.html"),("App","index.html#app"),("Community","index.html#community")], books_page="libri.html",
   bk_h="GeoGuest Academy", bk_kick="La collana di libri", bk_p="Manuali pratici per host e gestori di case vacanza: annunci, portali, recensioni e intelligenza artificiale. Brevi, concreti, da leggere in una sera e mettere in pratica il giorno dopo.", bk_formats=["Kindle","Copertina flessibile","Copertina rigida"], bk_buy="Acquista su Amazon", bk_vol="Vol.", bk_all="Vedi tutta la collana →", bk_note="Link diretti ad Amazon.it. I prezzi sono indicativi e possono cambiare su Amazon. Disponibili anche in spagnolo.", bk_title="Libri GeoGuest Academy",
   desc="Affitti brevi passo per passo: guide per host, community e app per chi affitta casa ai turisti.",
   foot="Affitti brevi, passo per passo. I contenuti sono informativi: per i casi specifici chiedi sempre al tuo Comune, alla tua Regione e al tuo commercialista. Domo è un personaggio creato con l'intelligenza artificiale.",
@@ -32,7 +32,7 @@ L = {
   search="Sito di Turismo e TecnologIA: blog e community per host di affitti brevi, in italiano e spagnolo, con la mascotte Domo. Articoli passo per passo su regole, casa, foto e annunci, link a Instagram e YouTube e le app in arrivo."),
  "es": dict(arts=content_es.ARTICOLI, base="es/", artdir="articulos", lang="es",
   mesi="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
-  nav=[("Inicio","index.html"),("Blog","blog.html"),("Libros","libros.html"),("Apps","index.html#apps"),("Comunidad","index.html#comunidad")], books_page="libros.html",
+  nav=[("Inicio","index.html"),("Blog","blog.html"),("Libros","libros.html"),("Tienda","tienda.html"),("Apps","index.html#apps"),("Comunidad","index.html#comunidad")], books_page="libros.html",
   bk_h="GeoGuest Academia", bk_kick="La colección de libros", bk_p="Manuales prácticos para anfitriones y gestores de viviendas vacacionales: anuncios, portales, reseñas e inteligencia artificial. Breves, concretos, para leer en una tarde y aplicar al día siguiente.", bk_formats=["Kindle","Tapa blanda","Tapa dura"], bk_buy="Comprar en Amazon", bk_vol="Vol.", bk_all="Ver toda la colección →", bk_note="Enlaces directos a Amazon.es. Los precios son orientativos y pueden cambiar en Amazon. También disponibles en italiano.", bk_title="Libros GeoGuest Academia",
   desc="Alquiler vacacional paso a paso: guías para anfitriones, comunidad y apps para quien alquila su casa a turistas.",
   foot="Alquiler vacacional, paso a paso. Los contenidos son informativos: para cada caso consulta siempre a tu ayuntamiento, a tu comunidad autónoma y a tu gestor. Domo es un personaje creado con inteligencia artificial.",
@@ -83,7 +83,7 @@ def page(c, title, desc, body, depth, current, self_path, other_path):
 {body}
 <footer><div class="wrap"><div><a class="brand" href="{root}{c['base']}index.html" style="color:#fff"><span>Turismo e Tecnolog<b>IA</b></span></a>
 <small>{e(c['foot'])}</small></div>
-<div><a href="{IG}">Instagram</a> · <a href="{YT}">YouTube</a> · <a href="{root}{c['base']}blog.html">Blog</a> · <a href="{root}{other_path}">{'Español' if c['lang']=='it' else 'Italiano'}</a><br>© 2026 turismoetecnologia.eu</div></div></footer>
+<div><a href="{IG}">Instagram</a> · <a href="{YT}">YouTube</a> · <a href="{etsy.SHOP}">Etsy</a> · <a href="{root}{c['base']}blog.html">Blog</a> · <a href="{root}{other_path}">{'Español' if c['lang']=='it' else 'Italiano'}</a><br>© 2026 turismoetecnologia.eu</div></div></footer>
 </body></html>"""
 
 def card(c, a, root):
@@ -206,12 +206,15 @@ def build(lang):
 <a class="social yt" href="{YT}"><strong>YouTube</strong><span>{e(c['yt_t'])}</span><span class="go">{e(c['sub'])}</span></a></div></div></section>
 <section class="band" style="background:var(--card);border-top:1px solid var(--line);padding-block:32px"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
 <div><span class="tag" style="color:var(--petrol);font-weight:700">{e(c['bk_kick'])}</span><h2 style="margin:4px 0 6px;font-size:22px">{e(c['bk_h'])}</h2><p style="margin:0;color:var(--soft);max-width:60ch">{e(c['bk_p'])}</p></div>
-<a class="btn" href="{c['books_page']}">{e(c['bk_all'])}</a></div></section>"""
+<a class="btn" href="{c['books_page']}">{e(c['bk_all'])}</a></div></section>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line);padding-block:32px"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div><span class="tag" style="color:var(--petrol);font-weight:700">{e(etsy.T[lang]['kick'])}</span><h2 style="margin:4px 0 6px;font-size:22px">{e(etsy.T[lang]['h'])}</h2><p style="margin:0;color:var(--soft);max-width:60ch">{e(etsy.T[lang]['p'])}</p></div>
+<a class="btn" href="{etsy.T[lang]['page']}">{e(etsy.T[lang]['all'].replace(' Etsy','').replace('Vai al negozio','Vedi il negozio').replace('Ir a la tienda','Ver la tienda'))}</a></div></section>"""
     os.makedirs(b + "app", exist_ok=True)
     for x in apps.APPS:
         if "buy" in x:
             pth = f'app/{x["slug"]}.html'; oth = ("es/" if lang == "it" else "") + pth
-            open(b + pth, "w").write(page(c, f'{x["nome"]} · Turismo e TecnologIA', x[lang]["sub"], app_page(c, lang, x, 2 if b else 1), 2 if b else 1, c["nav"][3][0], b + pth, oth))
+            open(b + pth, "w").write(page(c, f'{x["nome"]} · Turismo e TecnologIA', x[lang]["sub"], app_page(c, lang, x, 2 if b else 1), 2 if b else 1, c["nav"][4][0], b + pth, oth))
     cur = c["nav"]
     open(b + "index.html", "w").write(page(c, "Turismo e TecnologIA", c["desc"], home, 1 if b else 0, cur[0][0], b + "index.html", alt_path(lang, "index.html")))
     blog = f"""<section class="band art-head"><div class="wrap"><h1>{e(c['blog_title'])}</h1><p>{e(c['blog_p'])}</p></div></section>
@@ -221,6 +224,11 @@ def build(lang):
 <section class="band"><div class="wrap"><div class="books">""" + "".join(book_card(c, lang, x) for x in books.LIBRI[lang]) + f"""</div><p class="note" style="max-width:none">{e(c['bk_note'])}</p></div></section>"""
     other = L["es" if lang == "it" else "it"]
     open(b + c["books_page"], "w").write(page(c, f"{c['bk_title']} · Turismo e TecnologIA", c["bk_p"], HERO_CSS + bp, 1 if b else 0, c["nav"][2][0], b + c["books_page"], other["base"] + other["books_page"]))
+    tt = etsy.T[lang]; ot = etsy.T["es" if lang == "it" else "it"]
+    cards = "".join(f'<a class="card" href="https://www.etsy.com/listing/{i}" rel="noopener" style="text-decoration:none"><span class="tag">{e(k)} · €{p}</span><h3>{e(n)}</h3><p>{e(d)}</p><span class="more">{e(tt["buy"])} →</span></a>' for i, n, d, p, k in etsy.PRODOTTI)
+    sp = f"""<section class="band art-head"><div class="wrap"><span style="color:var(--gold);font-weight:700">{e(tt['kick'])}</span><h1>{e(tt['h'])}</h1><p>{e(tt['p'])}</p><p style="margin-top:18px"><a class="btn" href="{etsy.SHOP}" rel="noopener">{e(tt['all'])}</a></p></div></section>
+<section class="band"><div class="wrap"><div class="grid">{cards}</div><p class="note" style="max-width:none">{e(tt['note'])}</p></div></section>"""
+    open(b + tt["page"], "w").write(page(c, f"{tt['h']} · Turismo e TecnologIA", tt["p"], sp, 1 if b else 0, tt["nav"], b + tt["page"], other["base"] + ot["page"]))
     depth = 2 if b else 1; root = "../" * depth
     for a in A:
         parts = []
