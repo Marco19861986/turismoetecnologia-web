@@ -125,9 +125,9 @@ HERO_CSS = """<style>
 .step span{display:block;color:var(--soft);font-size:15px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.apps{background:var(--navy);color:#fff}
-.apps .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
-.apps .card p{color:#c4d3ea}
+.apps{background:#e9eef5;color:var(--navy);border-block:1px solid var(--line)}
+.apps .card{background:#fff;border-color:var(--line);color:var(--navy)}
+.apps .card p{color:var(--soft)}
 .apps .soon{align-self:flex-start;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;margin-bottom:14px}
 .apps .ico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0f5e6e,#5eead4);display:grid;place-items:center;font-weight:800;font-size:22px;color:#0a1f44;margin-bottom:14px}
 .comm .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
@@ -153,7 +153,7 @@ def app_card(c, lang, x):
         href, badge, cta, ext = x["url"], "geoguestpro.eu", t["visit"] + " →", ' rel="noopener"'
     else:
         href, badge, cta, ext = f'{t["dir"]}/{x["slug"]}.html', f'€{x["prezzo"]} · {t["once"]}', t["see"] + " →", ""
-    return f'<a class="card" href="{href}"{ext} style="text-decoration:none"><div class="ico">{e(x["nome"][0])}</div><span class="soon">{e(badge)}</span><h3>{e(x["nome"])}</h3><p>{e(d["sub"])}</p><span class="more" style="color:var(--gold);font-weight:700;margin-top:auto">{e(cta)}</span></a>'
+    return f'<a class="card" href="{href}"{ext} style="text-decoration:none"><div class="ico">{e(x["nome"][0])}</div><span class="soon">{e(badge)}</span><h3>{e(x["nome"])}</h3><p>{e(d["sub"])}</p><span class="more" style="color:var(--petrol);font-weight:700;margin-top:auto">{e(cta)}</span></a>'
 
 APP_CSS = """<style>
 .lp-hero{background:linear-gradient(135deg,#0a1f44,#0f5e6e);color:#fff}
@@ -193,14 +193,14 @@ def build(lang):
 <div class="sun"></div><img class="domo" src="{root1}domo.svg" alt="">
 """ + "".join(f'<span class="bub b{i+1}">{e(t)}</span>' for i, t in enumerate(c["bubbles"])) + f"""
 </div></div></section>
+<section class="band apps" id="{appid}"><div class="wrap"><h2>{e(c['apps_h'])}</h2><p style="color:var(--soft);max-width:60ch">{e(c['apps_p'])}</p>
+<div class="grid" style="margin-top:24px">""" + "".join(app_card(c, lang, x) for x in apps.APPS) + f"""</div></div></section>
 <section class="band"><div class="wrap"><h2>{e(c['path_h'])}</h2><p style="color:var(--soft);max-width:60ch">{e(c['path_p'])}</p>
 <div class="steps">""" + "".join(f'<div class="step"><b>{i+1}</b><h3>{e(t)}</h3><span>{e(s)}</span></div>' for i, (t, s) in enumerate(c["tappe"])) + f"""</div>
 <p style="margin-top:20px"><a href="{c['artdir']}/{perc['slug']}.html" style="font-weight:700">{e(c['path_link'])}</a></p></div></section>
 <section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><h2 style="margin:0">{e(c['blog_h'])}</h2><a href="blog.html" style="font-weight:700">{e(c['all'])}</a></div>
 <div class="grid">{"".join(card(c, a, root1) for a in A[:3])}</div></div></section>
-<section class="band apps" id="{appid}"><div class="wrap"><h2>{e(c['apps_h'])}</h2><p style="color:#c4d3ea;max-width:60ch">{e(c['apps_p'])}</p>
-<div class="grid" style="margin-top:24px">""" + "".join(app_card(c, lang, x) for x in apps.APPS) + f"""</div></div></section>
 <section class="band comm" id="{commid}"><div class="wrap"><h2>{e(c['comm_h'])}</h2><p style="color:var(--soft);max-width:60ch">{e(c['comm_p'])}</p>
 <div class="two"><a class="social ig" href="{IG}"><strong>Instagram</strong><span>{e(c['ig_t'])}</span><span class="go">{e(c['follow'])}</span></a>
 <a class="social yt" href="{YT}"><strong>YouTube</strong><span>{e(c['yt_t'])}</span><span class="go">{e(c['sub'])}</span></a></div></div></section>
