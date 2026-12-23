@@ -168,14 +168,14 @@ def build(lang):
 <section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><h2 style="margin:0">{e(c['blog_h'])}</h2><a href="blog.html" style="font-weight:700">{e(c['all'])}</a></div>
 <div class="grid">{"".join(card(c, a, root1) for a in A[:3])}</div></div></section>
-<section class="band"><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><div><span class="tag" style="color:var(--petrol);font-weight:700">{e(c['bk_kick'])}</span><h2 style="margin:0">{e(c['bk_h'])}</h2></div><a href="{c['books_page']}" style="font-weight:700">{e(c['bk_all'])}</a></div>
-<div class="books">""" + "".join(book_card(c, lang, x, False) for x in books.LIBRI[lang]) + f"""</div></div></section>
 <section class="band apps" id="{appid}"><div class="wrap"><h2>{e(c['apps_h'])}</h2><p style="color:#c4d3ea;max-width:60ch">{e(c['apps_p'])}</p>
 <div class="grid" style="margin-top:24px">""" + "".join(f'<div class="card"><div class="ico">{e(n[0])}</div><span class="soon">{e(c["soon"])}</span><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in c["apps"]) + f"""</div></div></section>
 <section class="band comm" id="{commid}"><div class="wrap"><h2>{e(c['comm_h'])}</h2><p style="color:var(--soft);max-width:60ch">{e(c['comm_p'])}</p>
 <div class="two"><a class="social ig" href="{IG}"><strong>Instagram</strong><span>{e(c['ig_t'])}</span><span class="go">{e(c['follow'])}</span></a>
-<a class="social yt" href="{YT}"><strong>YouTube</strong><span>{e(c['yt_t'])}</span><span class="go">{e(c['sub'])}</span></a></div></div></section>"""
+<a class="social yt" href="{YT}"><strong>YouTube</strong><span>{e(c['yt_t'])}</span><span class="go">{e(c['sub'])}</span></a></div></div></section>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line);padding-block:32px"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div><span class="tag" style="color:var(--petrol);font-weight:700">{e(c['bk_kick'])}</span><h2 style="margin:4px 0 6px;font-size:22px">{e(c['bk_h'])}</h2><p style="margin:0;color:var(--soft);max-width:60ch">{e(c['bk_p'])}</p></div>
+<a class="btn" href="{c['books_page']}">{e(c['bk_all'])}</a></div></section>"""
     cur = c["nav"]
     open(b + "index.html", "w").write(page(c, "Turismo e TecnologIA", c["desc"], home, 1 if b else 0, cur[0][0], b + "index.html", alt_path(lang, "index.html")))
     blog = f"""<section class="band art-head"><div class="wrap"><h1>{e(c['blog_title'])}</h1><p>{e(c['blog_p'])}</p></div></section>
